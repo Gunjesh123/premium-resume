@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeStudio — Premium Resume Builder</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e5e9f0;--paper:#fff;--bg:#f4f6fa;--accent:#3157d5;--accent2:#eaf0ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#111a2d;color:#fff;padding:17px 4vw;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.5px}.brand span{color:#91aaff}
+.stats{display:flex;gap:10px}.stat{border:1px solid #ffffff30;border-radius:10px;padding:7px 12px;font-size:12px;color:#dbe4ff}.stat b{font-size:17px;color:#fff;margin-right:5px}
+main{max-width:1500px;margin:auto;padding:24px 3vw;display:grid;grid-template-columns:minmax(310px,440px) minmax(0,1fr);gap:22px}
+.panel,.preview-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 22px #1720330a}
+.panel{padding:20px;max-height:calc(100vh - 110px);overflow:auto}.panel h1{font-size:21px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.section-title{font-size:14px;font-weight:750;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:center}
+label{display:block;font-size:12px;color:#475467;font-weight:650;margin:10px 0 5px}
+input,textarea{width:100%;border:1px solid #d9deea;border-radius:8px;padding:10px 11px;font:inherit;font-size:13px;color:var(--ink);background:#fff}
+textarea{min-height:72px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.group{border:1px solid var(--line);border-radius:11px;padding:11px;margin:9px 0}.group h3{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#667085;margin:0 0 9px}
+.templates{display:flex;flex-wrap:wrap;gap:7px}.template{border:1px solid #dce1eb;background:#fff;border-radius:8px;padding:7px 9px;font-size:11px;cursor:pointer;color:#344054}.template.active{background:var(--accent2);border-color:var(--accent);color:#2445b5;font-weight:750}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#eef1f6;color:#344054}
+.preview-wrap{padding:18px;overflow:auto}.preview-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}.preview-top b{font-size:14px}.preview-top span{font-size:11px;color:var(--muted)}
+.paper{width: min(100%, 816px);min-height:1056px;margin:0 auto;background:#fff;box-shadow:0 5px 25px #10182818;padding:58px 62px;color:#202939;font-family:Arial,sans-serif;position:relative;overflow:hidden}
+.cv-name{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:0}.cv-role{font-size:13px;color:#53627a;margin:7px 0 12px}.contact{font-size:10px;color:#667085;display:flex;flex-wrap:wrap;gap:12px}
+.cv-section{margin-top:23px}.cv-section h2{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;border-bottom:1px solid #cbd2dd;padding-bottom:6px;margin:0 0 10px}.cv-section p{font-size:11px;line-height:1.6;margin:0;white-space:pre-line}.entry{margin:0 0 12px}.entry strong{font-size:11px}.entry small{float:right;color:#667085;font-size:10px}.entry p{margin-top:4px}
+.paper[data-style="Bold Banner"] .header-area{background:#263d79;color:white;margin:-58px -62px 26px;padding:36px 62px}.paper[data-style="Bold Banner"] .cv-role,.paper[data-style="Bold Banner"] .contact{color:#e2e9ff}
+.paper[data-style="Slate Sidebar"]{padding-left:245px}.paper[data-style="Slate Sidebar"] .header-area{position:relative}.paper[data-style="Slate Sidebar"]:before{content:"";position:absolute;left:0;top:0;bottom:0;width:205px;background:#344256}.paper[data-style="Slate Sidebar"] .cv-name{font-size:25px}
+.paper[data-style="Minimalist"] .cv-section h2{border:0;letter-spacing:2px}.paper[data-style="Elegant Serif"],.paper[data-style="Finance Classic"]{font-family:Georgia,serif}.paper[data-style="Elegant Serif"] .cv-name,.paper[data-style="Finance Classic"] .cv-name{font-family:Georgia,serif;font-weight:500}
+.paper[data-style="Timeline Pro"] .cv-section h2{border-bottom:2px dashed #8794aa}.paper[data-style="Compact Pro"]{padding:42px 50px}.paper[data-style="Compact Pro"] .cv-section{margin-top:14px}.paper[data-style="Executive"] .cv-name{letter-spacing:2px;text-transform:uppercase}
+.paper[data-style="Creative"] .cv-section h2,.paper[data-style="Designer Portfolio"] .cv-section h2{color:#6d43a8;border-color:#bba6d8}
+.paper[data-style="Technical"] .cv-section h2,.paper[data-style="Software Engineer"] .cv-section h2{color:#176b72;border-color:#8fc6c7}
+.paper[data-style="Corporate"] .cv-section h2,.paper[data-style="Consultant"] .cv-section h2{color:#244b83}
+.paper[data-style="Startup Modern"] .cv-name{color:#3157d5}
+.paper[data-style="Academic CV"]{font-family:Georgia,serif}
+.paper[data-style="Clinical Clean"] .cv-section h2{color:#167c70}
+.paper[data-style="Graduate / Fresher"] .cv-section{margin-top:18px}
+.paper[data-style="ATS Clean"]{box-shadow:none}
+.paper[data-style="Bold Banner"] .cv-section h2{color:#263d79}
+footer{text-align:center;color:#8a94a6;font-size:11px;padding:18px}
+@media(max-width:900px){main{grid-template-columns:1fr}.panel{max-height:none}.paper{min-height:900px;padding:35px 28px}.paper[data-style="Bold Banner"] .header-area{margin:-35px -28px 22px;padding:28px}.paper[data-style="Slate Sidebar"]{padding-left:180px}.paper[data-style="Slate Sidebar"]:before{width:150px}}
+@media print{@page{size:letter;margin:0}body{background:#fff}header,.panel,.preview-top,footer{display:none!important}main{display:block;padding:0;margin:0}.preview-wrap{border:0;padding:0;box-shadow:none}.paper{width:8.5in;min-height:11in;box-shadow:none;margin:0;padding:0.6in 0.65in}.paper[data-style="Bold Banner"] .header-area{margin:-.6in -.65in 24px;padding:.4in .65in}.paper[data-style="Slate Sidebar"]{padding-left:2.55in}.paper[data-style="Slate Sidebar"]:before{width:2.1in}}
+</style>
+</head>
+<body>
+<header><div class="brand">Resume<span>Studio</span></div><div class="stats"><div class="stat"><b>62</b> Platforms</div><div class="stat"><b>20</b> Premium Templates</div></div></header>
+<main>
+<section class="panel">
+<h1>Resume Builder</h1><p class="sub">Create a polished, professional resume. Change templates without losing your content.</p>
+<div class="section-title">Personal information</div>
+<div class="two"><div><label>Full name</label><input id="name" value="Alex Morgan"></div><div><label>Professional title</label><input id="role" value="Software Engineer"></div></div>
+<label>Email</label><input id="email" value="alex.morgan@email.com">
+<div class="two"><div><label>Phone</label><input id="phone" value="+1 555 010 2020"></div><div><label>Location</label><input id="location" value="New York, NY"></div></div>
+<label>LinkedIn / Portfolio</label><input id="link" value="linkedin.com/in/alexmorgan">
+<div class="section-title">Professional summary</div><textarea id="summary">Results-driven professional with experience building reliable digital products, collaborating across teams, and delivering user-focused solutions.</textarea>
+<div class="section-title">Experience</div>
+<label>Job title · Company · Dates</label><input id="job" value="Software Engineer · Northstar Labs · 2022–Present">
+<label>Highlights</label><textarea id="experience">• Built and maintained scalable application features.
+• Collaborated with product and design teams to improve user experience.
+• Improved code quality through testing and documentation.</textarea>
+<div class="section-title">Education</div>
+<label>Degree · Institution · Year</label><input id="education" value="B.S. Computer Science · State University · 2022">
+<div class="section-title">Skills</div><textarea id="skills">JavaScript, Python, SQL, React, Node.js, Git, Problem Solving, Communication</textarea>
+<div class="section-title">Projects / Certifications</div><textarea id="projects">Portfolio Website — Designed and developed a responsive personal portfolio.
+Cloud Fundamentals Certificate — 2024</textarea>
+<div class="section-title">Choose a premium template <span style="font-size:10px;color:#667085">20 designs</span></div>
+<div id="templateGroups"></div>
+<div class="actions"><button class="btn primary" onclick="window.print()">Export / Save PDF</button><button class="btn secondary" onclick="resetForm()">Reset sample</button></div>
+<p class="sub" style="margin-top:12px">PDF export uses your browser's Print → Save as PDF. Select US Letter paper size.</p>
+</section>
+<section class="preview-wrap">
+<div class="preview-top"><b>Live resume preview</b><span id="activeLabel">ATS Clean · US Letter</span></div>
+<article class="paper" id="paper" data-style="ATS Clean">
+<div class="header-area"><h1 class="cv-name" id="p-name"></h1><div class="cv-role" id="p-role"></div><div class="contact" id="p-contact"></div></div>
+<div class="cv-section"><h2>Professional Summary</h2><p id="p-summary"></p></div>
+<div class="cv-section"><h2>Experience</h2><div class="entry"><strong id="p-job"></strong><p id="p-experience"></p></div></div>
+<div class="cv-section"><h2>Education</h2><p id="p-education"></p></div>
+<div class="cv-section"><h2>Skills</h2><p id="p-skills"></p></div>
+<div class="cv-section"><h2>Projects & Certifications</h2><p id="p-projects"></p></div>
+</article>
+</section>
+</main>
+<footer>ResumeStudio · 62 platforms · 20 premium templates · US Letter PDF layout</footer>
+<script>
+const groups={
+"Signature":["Modern Professional","Corporate","Minimalist","Executive","Technical","Creative"],
+"Classic":["ATS Clean","Elegant Serif","Academic CV","Consultant","Finance Classic"],
+"Modern":["Bold Banner","Slate Sidebar","Compact Pro","Startup Modern","Software Engineer","Clinical Clean"],
+"Creative":["Designer Portfolio","Graduate / Fresher","Timeline Pro"]
+};
+let selected="ATS Clean";
+const container=document.getElementById("templateGroups");
+Object.entries(groups).forEach(([group,names])=>{
+ const box=document.createElement("div");box.className="group";
+ const h=document.createElement("h3");h.textContent=group;box.appendChild(h);
+ const list=document.createElement("div");list.className="templates";
+ names.forEach(name=>{const b=document.createElement("button");b.className="template"+(name===selected?" active":"");b.textContent=name;b.type="button";b.onclick=()=>choose(name);list.appendChild(b)});
+ box.appendChild(list);container.appendChild(box);
+});
+const fields=["name","role","email","phone","location","link","summary","job","experience","education","skills","projects"];
+function val(id){return document.getElementById(id).value.trim()}
+function update(){
+ document.getElementById("p-name").textContent=val("name")||"Your Name";
+ document.getElementById("p-role").textContent=val("role");
+ document.getElementById("p-contact").textContent=[val("email"),val("phone"),val("location"),val("link")].filter(Boolean).join("  •  ");
+ ["summary","job","experience","education","skills","projects"].forEach(k=>document.getElementById("p-"+k).textContent=val(k));
+}
+function choose(name){
+ selected=name;const paper=document.getElementById("paper");paper.dataset.style=name;
+ document.querySelectorAll(".template").forEach(b=>b.classList.toggle("active",b.textContent===name));
+ document.getElementById("activeLabel").textContent=name+" · US Letter";
+ update();
+}
+fields.forEach(id=>document.getElementById(id).addEventListener("input",update));
+function resetForm(){
+ const defaults={name:"Alex Morgan",role:"Software Engineer",email:"alex.morgan@email.com",phone:"+1 555 010 2020",location:"New York, NY",link:"linkedin.com/in/alexmorgan",summary:"Results-driven professional with experience building reliable digital products, collaborating across teams, and delivering user-focused solutions.",job:"Software Engineer · Northstar Labs · 2022–Present",experience:"• Built and maintained scalable application features.\n• Collaborated with product and design teams to improve user experience.\n• Improved code quality through testing and documentation.",education:"B.S. Computer Science · State University · 2022",skills:"JavaScript, Python, SQL, React, Node.js, Git, Problem Solving, Communication",projects:"Portfolio Website — Designed and developed a responsive personal portfolio.\nCloud Fundamentals Certificate — 2024"};
+ Object.entries(defaults).forEach(([k,v])=>document.getElementById(k).value=v);update();
+}
+update();
+</script>
+</body></html>
